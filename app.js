@@ -144,7 +144,10 @@ document.getElementById('form-incidencia')
         };
 
         procesarEnvioReporte(datos)
-        .then(() => e.target.reset());
+        .then(() => {
+            e.target.reset();
+            return renderizarColaOutbox();
+        });
     });
 
 
